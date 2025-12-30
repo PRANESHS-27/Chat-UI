@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Chat UI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        body {
+            background: #f4f4f4
+        }
+
+        .app {
+            width: 900px;
+            height: 90vh;
+            margin: 30px auto;
+            display: flex;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .sidebar {
+            width: 30%;
+            border-right: 1px solid #ddd
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd
+        }
+
+        .chat-list {
+            padding: 10px
+        }
+
+        .chat-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-bottom: 6px
+        }
+
+        .chat-item:hover {
+            background: #f9f9f9
+        }
+
+        .chat-name {
+            font-weight: bold;
+            font-size: 14px
+        }
+
+        .chat-preview {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px
+        }
+
+        .chat-window {
+            width: 70%;
+            display: flex;
+            flex-direction: column
+        }
+
+        .chat-header {
+            padding: 15px;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd
+        }
+
+        .messages {
+            flex: 1;
+            padding: 15px;
+            background: #fafafa;
+            overflow-y: auto
+        }
+
+        .message {
+            max-width: 65%;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            border: 1px solid #ddd;
+            border-radius: 12px
+        }
+
+        .sent {
+            margin-left: auto;
+            background: #e9f5ff
+        }
+
+        .received {
+            background: #fff
+        }
+
+        .time {
+            font-size: 10px;
+            color: #777;
+            text-align: right;
+            margin-top: 4px
+        }
+
+        .input-area {
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 8px
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px
+        }
+
+        .input-area button {
+            padding: 8px 18px;
+            border: 1px solid #ccc;
+            background: #fff;
+            cursor: pointer;
+            border-radius: 20px
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+        <div class="sidebar">
+            <div class="sidebar-header">Chats</div>
+            <div class="chat-list">
+                <div class="chat-item">
+                    <div class="chat-name">Pranesh</div>
+                    <div class="chat-preview">Can you send the file?</div>
+                </div>
+                <div class="chat-item">
+                    <div class="chat-name">Team</div>
+                    <div class="chat-preview">Meeting at 3 PM</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-window">
+            <div class="chat-header">Pranesh</div>
+
+            <div class="messages" id="messages">
+                <div class="message received">
+                    Hello
+                    <div class="time">10:00 AM</div>
+                </div>
+                <div class="message sent">
+                    Hi
+                    <div class="time">10:01 AM</div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input id="msgInput" placeholder="Type a message">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById("msgInput");
+            const messages = document.getElementById("messages");
+            if (input.value.trim() === "") return;
+            const msg = document.createElement("div");
+            msg.className = "message sent";
+            msg.innerHTML = input.value + '<div class="time">Now</div>';
+            messages.appendChild(msg);
+            messages.scrollTop = messages.scrollHeight;
+            input.value = "";
+        }
+    </script>
+
+</body>
+
+</html>
